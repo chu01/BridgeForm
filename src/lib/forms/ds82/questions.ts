@@ -1,0 +1,248 @@
+import type { Question } from "@/lib/forms/types";
+import { getVisibleQuestions as filterQuestions } from "@/lib/forms/types";
+import type { Ds82Answers } from "@/lib/schemas/ds82";
+
+export const ds82Questions: Question<keyof Ds82Answers>[] = [
+  {
+    id: "passportIssuedWithin15Years",
+    section: "Eligibility",
+    label: "Was your most recent passport issued within the last 15 years?",
+    type: "radio",
+    options: [
+      { value: "yes", label: "Yes" },
+      { value: "no", label: "No — use Form DS-11 instead" },
+    ],
+    required: true,
+  },
+  {
+    id: "wasAge16OrOlder",
+    section: "Eligibility",
+    label: "Were you at least 16 years old when your most recent passport was issued?",
+    type: "radio",
+    options: [
+      { value: "yes", label: "Yes" },
+      { value: "no", label: "No — use Form DS-11 instead" },
+    ],
+    required: true,
+  },
+  {
+    id: "sameNameOnPassport",
+    section: "Eligibility",
+    label: "Is your name the same as on your most recent passport?",
+    type: "radio",
+    options: [
+      { value: "yes", label: "Yes" },
+      { value: "no", label: "No — name change documentation required" },
+    ],
+    required: true,
+  },
+  {
+    id: "passportDamagedOrLost",
+    section: "Eligibility",
+    label: "Is your passport damaged, lost, or stolen?",
+    type: "radio",
+    options: [
+      { value: "no", label: "No — I have my passport to submit" },
+      { value: "yes", label: "Yes — use Form DS-11 instead" },
+    ],
+    required: true,
+  },
+  {
+    id: "applyingForBook",
+    section: "Passport type",
+    label: "Apply for a U.S. Passport Book?",
+    type: "radio",
+    options: [
+      { value: "yes", label: "Yes" },
+      { value: "no", label: "No" },
+    ],
+    required: true,
+  },
+  {
+    id: "applyingForCard",
+    section: "Passport type",
+    label: "Apply for a U.S. Passport Card?",
+    type: "radio",
+    options: [
+      { value: "yes", label: "Yes" },
+      { value: "no", label: "No" },
+    ],
+    required: true,
+  },
+  {
+    id: "bookSize",
+    section: "Passport type",
+    label: "Book size",
+    type: "select",
+    options: [
+      { value: "regular", label: "Regular book (standard)" },
+      { value: "large", label: "Large book (frequent traveler)" },
+    ],
+    showIf: (a) => a.applyingForBook === "yes",
+  },
+  {
+    id: "lastName",
+    section: "Personal information",
+    label: "Last name",
+    type: "text",
+    required: true,
+  },
+  {
+    id: "firstName",
+    section: "Personal information",
+    label: "First name",
+    type: "text",
+    required: true,
+  },
+  {
+    id: "middleName",
+    section: "Personal information",
+    label: "Middle name (if any)",
+    type: "text",
+  },
+  {
+    id: "dateOfBirth",
+    section: "Personal information",
+    label: "Date of birth",
+    type: "date",
+    required: true,
+  },
+  {
+    id: "placeOfBirth",
+    section: "Personal information",
+    label: "Place of birth (city and state/country)",
+    type: "text",
+    required: true,
+  },
+  {
+    id: "ssn",
+    section: "Personal information",
+    label: "Social Security Number",
+    helpText: "Required. Your SSN is used for identity verification.",
+    type: "text",
+    placeholder: "XXX-XX-XXXX",
+  },
+  {
+    id: "email",
+    section: "Contact",
+    label: "Email address",
+    type: "email",
+    required: true,
+  },
+  {
+    id: "phone",
+    section: "Contact",
+    label: "Primary phone number",
+    type: "tel",
+    required: true,
+  },
+  {
+    id: "nameOnPreviousPassport",
+    section: "Previous passport",
+    label: "Name as printed on your most recent passport",
+    type: "text",
+    required: true,
+  },
+  {
+    id: "previousBookNumber",
+    section: "Previous passport",
+    label: "Most recent passport book number (if applicable)",
+    type: "text",
+    showIf: (a) => a.applyingForBook === "yes",
+  },
+  {
+    id: "previousCardNumber",
+    section: "Previous passport",
+    label: "Most recent passport card number (if applicable)",
+    type: "text",
+    showIf: (a) => a.applyingForCard === "yes",
+  },
+  {
+    id: "bookIssueDate",
+    section: "Previous passport",
+    label: "Date your most recent passport was issued",
+    type: "date",
+    required: true,
+  },
+  {
+    id: "mailingStreet",
+    section: "Mailing address",
+    label: "Street address",
+    type: "text",
+    required: true,
+  },
+  {
+    id: "mailingApt",
+    section: "Mailing address",
+    label: "Apartment / unit (if any)",
+    type: "text",
+  },
+  {
+    id: "mailingCity",
+    section: "Mailing address",
+    label: "City",
+    type: "text",
+    required: true,
+  },
+  {
+    id: "mailingState",
+    section: "Mailing address",
+    label: "State",
+    type: "select",
+    options: [
+      "AL","AK","AZ","AR","CA","CO","CT","DE","FL","GA",
+      "HI","ID","IL","IN","IA","KS","KY","LA","ME","MD",
+      "MA","MI","MN","MS","MO","MT","NE","NV","NH","NJ",
+      "NM","NY","NC","ND","OH","OK","OR","PA","RI","SC",
+      "SD","TN","TX","UT","VT","VA","WA","WV","WI","WY","DC",
+    ].map((s) => ({ value: s, label: s })),
+    required: true,
+  },
+  {
+    id: "mailingZip",
+    section: "Mailing address",
+    label: "ZIP code",
+    type: "text",
+    required: true,
+  },
+  {
+    id: "height",
+    section: "Physical description",
+    label: "Height (e.g., 5'10\")",
+    type: "text",
+  },
+  {
+    id: "hairColor",
+    section: "Physical description",
+    label: "Hair color",
+    type: "text",
+  },
+  {
+    id: "eyeColor",
+    section: "Physical description",
+    label: "Eye color",
+    type: "text",
+  },
+  {
+    id: "emergencyName",
+    section: "Emergency contact",
+    label: "Emergency contact full name",
+    type: "text",
+  },
+  {
+    id: "emergencyPhone",
+    section: "Emergency contact",
+    label: "Emergency contact phone",
+    type: "tel",
+  },
+  {
+    id: "emergencyRelationship",
+    section: "Emergency contact",
+    label: "Relationship to you",
+    type: "text",
+  },
+];
+
+export function getVisibleDs82Questions(answers: Partial<Ds82Answers>) {
+  return filterQuestions(ds82Questions, answers);
+}
